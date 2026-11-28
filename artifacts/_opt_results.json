@@ -1,0 +1,2074 @@
+{
+  "features": {
+    "generated": "2026-10-02T11:28:11.656765",
+    "probe": "LinearSVC(C=1.0)",
+    "fit_rows": 27609,
+    "eval_rows": 9204,
+    "experiments": [
+      {
+        "name": "preprocessing: v1 (legacy text + v1 VADER)",
+        "accuracy": 0.8384398087787919,
+        "macro_f1": 0.8291375841738957,
+        "weighted_f1": 0.8380374740869428,
+        "macro_precision": 0.8291748507567784,
+        "macro_recall": 0.8292645306880608,
+        "per_class_f1": {
+          "age": 0.9625038735667802,
+          "ethnicity": 0.9816142100342786,
+          "gender": 0.8700964630225081,
+          "not_cyberbullying": 0.6139418568302595,
+          "other_cyberbullying": 0.5964343598055105,
+          "religion": 0.9502347417840376
+        },
+        "per_class_precision": {
+          "age": 0.9533456108041743,
+          "ethnicity": 0.9734239802224969,
+          "gender": 0.884313725490196,
+          "not_cyberbullying": 0.6095592799503414,
+          "other_cyberbullying": 0.6032786885245902,
+          "religion": 0.9511278195488722
+        },
+        "per_class_recall": {
+          "age": 0.9718397997496871,
+          "ethnicity": 0.9899434318038969,
+          "gender": 0.8563291139240506,
+          "not_cyberbullying": 0.6183879093198993,
+          "other_cyberbullying": 0.5897435897435898,
+          "religion": 0.949343339587242
+        },
+        "train_s": 29.36595582962036,
+        "n_features": 10004,
+        "cfg": {
+          "text_key": "legacy",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 10000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": false
+        }
+      },
+      {
+        "name": "preprocessing: v1 text + raw VADER",
+        "accuracy": 0.8371360278139939,
+        "macro_f1": 0.8276845183687692,
+        "weighted_f1": 0.8365849165105977,
+        "macro_precision": 0.8275066298662419,
+        "macro_recall": 0.8280277972061345,
+        "per_class_f1": {
+          "age": 0.9625734611815651,
+          "ethnicity": 0.9816142100342786,
+          "gender": 0.8673535093367676,
+          "not_cyberbullying": 0.6101162425384857,
+          "other_cyberbullying": 0.595074687121518,
+          "religion": 0.949375
+        },
+        "per_class_precision": {
+          "age": 0.9516819571865444,
+          "ethnicity": 0.9734239802224969,
+          "gender": 0.882699868938401,
+          "not_cyberbullying": 0.6087774294670847,
+          "other_cyberbullying": 0.5996745321399511,
+          "religion": 0.9487820112429731
+        },
+        "per_class_recall": {
+          "age": 0.9737171464330413,
+          "ethnicity": 0.9899434318038969,
+          "gender": 0.8525316455696202,
+          "not_cyberbullying": 0.6114609571788413,
+          "other_cyberbullying": 0.5905448717948718,
+          "religion": 0.9499687304565353
+        },
+        "train_s": 25.750733613967896,
+        "n_features": 10004,
+        "cfg": {
+          "text_key": "legacy",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 10000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "preprocessing: v2 text + raw VADER",
+        "accuracy": 0.8401781833985223,
+        "macro_f1": 0.8306057156588008,
+        "weighted_f1": 0.8394047187982633,
+        "macro_precision": 0.8304822474890753,
+        "macro_recall": 0.830940098714843,
+        "per_class_f1": {
+          "age": 0.9650695517774344,
+          "ethnicity": 0.9800747198007472,
+          "gender": 0.8738362760834671,
+          "not_cyberbullying": 0.6128325508607199,
+          "other_cyberbullying": 0.6005711954304366,
+          "religion": 0.95125
+        },
+        "per_class_precision": {
+          "age": 0.9535736102626756,
+          "ethnicity": 0.9710055521283159,
+          "gender": 0.8866449511400651,
+          "not_cyberbullying": 0.6092097075295582,
+          "other_cyberbullying": 0.6118038237738986,
+          "religion": 0.9506558400999375
+        },
+        "per_class_recall": {
+          "age": 0.976846057571965,
+          "ethnicity": 0.9893148962916405,
+          "gender": 0.8613924050632912,
+          "not_cyberbullying": 0.6164987405541562,
+          "other_cyberbullying": 0.5897435897435898,
+          "religion": 0.9518449030644153
+        },
+        "train_s": 24.7667875289917,
+        "n_features": 10004,
+        "cfg": {
+          "text_key": "clean",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 10000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "preprocessing: v2 text + negation marks",
+        "accuracy": 0.8400695349847892,
+        "macro_f1": 0.8308458922780023,
+        "weighted_f1": 0.8394241492014894,
+        "macro_precision": 0.8306894999232748,
+        "macro_recall": 0.8311747888565343,
+        "per_class_f1": {
+          "age": 0.9650695517774344,
+          "ethnicity": 0.9794392523364486,
+          "gender": 0.8679730163829104,
+          "not_cyberbullying": 0.6148055207026348,
+          "other_cyberbullying": 0.6068965517241379,
+          "religion": 0.950891460744448
+        },
+        "per_class_precision": {
+          "age": 0.9535736102626756,
+          "ethnicity": 0.9709697344039531,
+          "gender": 0.8812785388127854,
+          "not_cyberbullying": 0.6125,
+          "other_cyberbullying": 0.6146261298274446,
+          "religion": 0.951188986232791
+        },
+        "per_class_recall": {
+          "age": 0.976846057571965,
+          "ethnicity": 0.9880578252671276,
+          "gender": 0.8550632911392405,
+          "not_cyberbullying": 0.6171284634760705,
+          "other_cyberbullying": 0.5993589743589743,
+          "religion": 0.9505941213258287
+        },
+        "train_s": 25.591320276260376,
+        "n_features": 10004,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 10000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=10000 min_df=2 max_df=0.95",
+        "accuracy": 0.8400695349847892,
+        "macro_f1": 0.8308458922780023,
+        "weighted_f1": 0.8394241492014894,
+        "macro_precision": 0.8306894999232748,
+        "macro_recall": 0.8311747888565343,
+        "per_class_f1": {
+          "age": 0.9650695517774344,
+          "ethnicity": 0.9794392523364486,
+          "gender": 0.8679730163829104,
+          "not_cyberbullying": 0.6148055207026348,
+          "other_cyberbullying": 0.6068965517241379,
+          "religion": 0.950891460744448
+        },
+        "per_class_precision": {
+          "age": 0.9535736102626756,
+          "ethnicity": 0.9709697344039531,
+          "gender": 0.8812785388127854,
+          "not_cyberbullying": 0.6125,
+          "other_cyberbullying": 0.6146261298274446,
+          "religion": 0.951188986232791
+        },
+        "per_class_recall": {
+          "age": 0.976846057571965,
+          "ethnicity": 0.9880578252671276,
+          "gender": 0.8550632911392405,
+          "not_cyberbullying": 0.6171284634760705,
+          "other_cyberbullying": 0.5993589743589743,
+          "religion": 0.9505941213258287
+        },
+        "train_s": 28.14281988143921,
+        "n_features": 10004,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 10000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=50000 min_df=2 max_df=0.95",
+        "accuracy": 0.8445241199478487,
+        "macro_f1": 0.8348745535974779,
+        "weighted_f1": 0.8434227209769162,
+        "macro_precision": 0.8344894432243749,
+        "macro_recall": 0.8355332036762878,
+        "per_class_f1": {
+          "age": 0.9654107473749228,
+          "ethnicity": 0.9788688626476072,
+          "gender": 0.880722114764668,
+          "not_cyberbullying": 0.6223622047244094,
+          "other_cyberbullying": 0.6112469437652812,
+          "religion": 0.9506364483079789
+        },
+        "per_class_precision": {
+          "age": 0.9530487804878048,
+          "ethnicity": 0.968039336201598,
+          "gender": 0.897503285151117,
+          "not_cyberbullying": 0.6225582860743542,
+          "other_cyberbullying": 0.6218905472636815,
+          "religion": 0.9438964241676943
+        },
+        "per_class_recall": {
+          "age": 0.9780976220275344,
+          "ethnicity": 0.9899434318038969,
+          "gender": 0.8645569620253165,
+          "not_cyberbullying": 0.6221662468513854,
+          "other_cyberbullying": 0.6009615384615384,
+          "religion": 0.957473420888055
+        },
+        "train_s": 25.53940463066101,
+        "n_features": 50004,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 50000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=100000 min_df=2 max_df=0.95",
+        "accuracy": 0.8470230334637114,
+        "macro_f1": 0.8373414383989134,
+        "weighted_f1": 0.8456079951477685,
+        "macro_precision": 0.8365021263372361,
+        "macro_recall": 0.8385121040479717,
+        "per_class_f1": {
+          "age": 0.9655172413793104,
+          "ethnicity": 0.9779708346261248,
+          "gender": 0.881213686249193,
+          "not_cyberbullying": 0.6270753512132823,
+          "other_cyberbullying": 0.6212182331585316,
+          "religion": 0.9510532837670385
+        },
+        "per_class_precision": {
+          "age": 0.9503030303030303,
+          "ethnicity": 0.9656862745098039,
+          "gender": 0.8992094861660079,
+          "not_cyberbullying": 0.6360103626943006,
+          "other_cyberbullying": 0.6255077173030057,
+          "religion": 0.9422958870472683
+        },
+        "per_class_recall": {
+          "age": 0.981226533166458,
+          "ethnicity": 0.9905719673161534,
+          "gender": 0.8639240506329114,
+          "not_cyberbullying": 0.6183879093198993,
+          "other_cyberbullying": 0.6169871794871795,
+          "religion": 0.9599749843652282
+        },
+        "train_s": 26.92493987083435,
+        "n_features": 72105,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 100000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=None min_df=2 max_df=0.95",
+        "accuracy": 0.8470230334637114,
+        "macro_f1": 0.8373414383989134,
+        "weighted_f1": 0.8456079951477685,
+        "macro_precision": 0.8365021263372361,
+        "macro_recall": 0.8385121040479717,
+        "per_class_f1": {
+          "age": 0.9655172413793104,
+          "ethnicity": 0.9779708346261248,
+          "gender": 0.881213686249193,
+          "not_cyberbullying": 0.6270753512132823,
+          "other_cyberbullying": 0.6212182331585316,
+          "religion": 0.9510532837670385
+        },
+        "per_class_precision": {
+          "age": 0.9503030303030303,
+          "ethnicity": 0.9656862745098039,
+          "gender": 0.8992094861660079,
+          "not_cyberbullying": 0.6360103626943006,
+          "other_cyberbullying": 0.6255077173030057,
+          "religion": 0.9422958870472683
+        },
+        "per_class_recall": {
+          "age": 0.981226533166458,
+          "ethnicity": 0.9905719673161534,
+          "gender": 0.8639240506329114,
+          "not_cyberbullying": 0.6183879093198993,
+          "other_cyberbullying": 0.6169871794871795,
+          "religion": 0.9599749843652282
+        },
+        "train_s": 25.492425441741943,
+        "n_features": 72105,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": null,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=None min_df=2 max_df=0.999",
+        "accuracy": 0.8470230334637114,
+        "macro_f1": 0.8373414383989134,
+        "weighted_f1": 0.8456079951477685,
+        "macro_precision": 0.8365021263372361,
+        "macro_recall": 0.8385121040479717,
+        "per_class_f1": {
+          "age": 0.9655172413793104,
+          "ethnicity": 0.9779708346261248,
+          "gender": 0.881213686249193,
+          "not_cyberbullying": 0.6270753512132823,
+          "other_cyberbullying": 0.6212182331585316,
+          "religion": 0.9510532837670385
+        },
+        "per_class_precision": {
+          "age": 0.9503030303030303,
+          "ethnicity": 0.9656862745098039,
+          "gender": 0.8992094861660079,
+          "not_cyberbullying": 0.6360103626943006,
+          "other_cyberbullying": 0.6255077173030057,
+          "religion": 0.9422958870472683
+        },
+        "per_class_recall": {
+          "age": 0.981226533166458,
+          "ethnicity": 0.9905719673161534,
+          "gender": 0.8639240506329114,
+          "not_cyberbullying": 0.6183879093198993,
+          "other_cyberbullying": 0.6169871794871795,
+          "religion": 0.9599749843652282
+        },
+        "train_s": 25.546351194381714,
+        "n_features": 72105,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": null,
+          "word_min_df": 2,
+          "word_max_df": 0.999,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 1) max=None min_df=2 max_df=0.95",
+        "accuracy": 0.8374619730551934,
+        "macro_f1": 0.8277483197727745,
+        "weighted_f1": 0.8366202352106051,
+        "macro_precision": 0.8271881575493011,
+        "macro_recall": 0.828542664926164,
+        "per_class_f1": {
+          "age": 0.963855421686747,
+          "ethnicity": 0.9779297482126205,
+          "gender": 0.8750403616402971,
+          "not_cyberbullying": 0.6062917063870352,
+          "other_cyberbullying": 0.5956765412329864,
+          "religion": 0.9476961394769614
+        },
+        "per_class_precision": {
+          "age": 0.9517998779743746,
+          "ethnicity": 0.9674046740467405,
+          "gender": 0.8932102834541858,
+          "not_cyberbullying": 0.6119307248236049,
+          "other_cyberbullying": 0.5952,
+          "religion": 0.9435833849969002
+        },
+        "per_class_recall": {
+          "age": 0.9762202753441802,
+          "ethnicity": 0.988686360779384,
+          "gender": 0.8575949367088608,
+          "not_cyberbullying": 0.6007556675062973,
+          "other_cyberbullying": 0.5961538461538461,
+          "religion": 0.9518449030644153
+        },
+        "train_s": 23.42126750946045,
+        "n_features": 13705,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            1
+          ],
+          "word_max": null,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 3) max=None min_df=2 max_df=0.95",
+        "accuracy": 0.844632768361582,
+        "macro_f1": 0.8341026633300282,
+        "weighted_f1": 0.8424667153941645,
+        "macro_precision": 0.8328527188161131,
+        "macro_recall": 0.8358838069304132,
+        "per_class_f1": {
+          "age": 0.9631901840490797,
+          "ethnicity": 0.976183111660996,
+          "gender": 0.881859264041317,
+          "not_cyberbullying": 0.6192010309278351,
+          "other_cyberbullying": 0.6153222537494933,
+          "religion": 0.9488601355514479
+        },
+        "per_class_precision": {
+          "age": 0.9446450060168472,
+          "ethnicity": 0.9610231425091352,
+          "gender": 0.8998682476943346,
+          "not_cyberbullying": 0.6339050131926122,
+          "other_cyberbullying": 0.6226415094339622,
+          "religion": 0.9350333940497875
+        },
+        "per_class_recall": {
+          "age": 0.9824780976220275,
+          "ethnicity": 0.9918290383406663,
+          "gender": 0.8645569620253165,
+          "not_cyberbullying": 0.6051637279596978,
+          "other_cyberbullying": 0.6081730769230769,
+          "religion": 0.9631019387116948
+        },
+        "train_s": 27.22227668762207,
+        "n_features": 116669,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            3
+          ],
+          "word_max": null,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=None min_df=1 max_df=0.95",
+        "accuracy": 0.8431116905693177,
+        "macro_f1": 0.8309494745955143,
+        "weighted_f1": 0.8392146310989461,
+        "macro_precision": 0.829024732432571,
+        "macro_recall": 0.8342646213296144,
+        "per_class_f1": {
+          "age": 0.9560472870566838,
+          "ethnicity": 0.9702362687941086,
+          "gender": 0.8845161290322581,
+          "not_cyberbullying": 0.6165562913907284,
+          "other_cyberbullying": 0.6145069274653626,
+          "religion": 0.9438339438339438
+        },
+        "per_class_precision": {
+          "age": 0.9271017048794826,
+          "ethnicity": 0.947841726618705,
+          "gender": 0.9019736842105263,
+          "not_cyberbullying": 0.6501396648044693,
+          "other_cyberbullying": 0.6252072968490879,
+          "religion": 0.9218843172331544
+        },
+        "per_class_recall": {
+          "age": 0.9868585732165206,
+          "ethnicity": 0.9937146448774355,
+          "gender": 0.8677215189873417,
+          "not_cyberbullying": 0.586272040302267,
+          "other_cyberbullying": 0.6041666666666666,
+          "religion": 0.9668542839274546
+        },
+        "train_s": 33.62150526046753,
+        "n_features": 285210,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": null,
+          "word_min_df": 1,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=None min_df=3 max_df=0.95",
+        "accuracy": 0.8414819643633203,
+        "macro_f1": 0.8316272225516839,
+        "weighted_f1": 0.8403653146014051,
+        "macro_precision": 0.8314039660219388,
+        "macro_recall": 0.8321917857546336,
+        "per_class_f1": {
+          "age": 0.9629858112276373,
+          "ethnicity": 0.979173142679515,
+          "gender": 0.8773402194964494,
+          "not_cyberbullying": 0.6163009404388715,
+          "other_cyberbullying": 0.6030315444489963,
+          "religion": 0.9509316770186336
+        },
+        "per_class_precision": {
+          "age": 0.9495133819951338,
+          "ethnicity": 0.9686346863468634,
+          "gender": 0.8952569169960475,
+          "not_cyberbullying": 0.6136079900124844,
+          "other_cyberbullying": 0.6169321039396479,
+          "religion": 0.9444787168414559
+        },
+        "per_class_recall": {
+          "age": 0.976846057571965,
+          "ethnicity": 0.9899434318038969,
+          "gender": 0.860126582278481,
+          "not_cyberbullying": 0.6190176322418136,
+          "other_cyberbullying": 0.5897435897435898,
+          "religion": 0.957473420888055
+        },
+        "train_s": 26.30108618736267,
+        "n_features": 42031,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": null,
+          "word_min_df": 3,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=None min_df=5 max_df=0.95",
+        "accuracy": 0.8383311603650587,
+        "macro_f1": 0.8284207770411296,
+        "weighted_f1": 0.8373970811651381,
+        "macro_precision": 0.8279790611498522,
+        "macro_recall": 0.8290370837346736,
+        "per_class_f1": {
+          "age": 0.965666563563254,
+          "ethnicity": 0.9794392523364486,
+          "gender": 0.87146529562982,
+          "not_cyberbullying": 0.6116015132408575,
+          "other_cyberbullying": 0.5936739659367397,
+          "religion": 0.9486780715396579
+        },
+        "per_class_precision": {
+          "age": 0.9547400611620795,
+          "ethnicity": 0.9709697344039531,
+          "gender": 0.8851174934725848,
+          "not_cyberbullying": 0.6123737373737373,
+          "other_cyberbullying": 0.6009852216748769,
+          "religion": 0.9436881188118812
+        },
+        "per_class_recall": {
+          "age": 0.976846057571965,
+          "ethnicity": 0.9880578252671276,
+          "gender": 0.8582278481012658,
+          "not_cyberbullying": 0.610831234256927,
+          "other_cyberbullying": 0.5865384615384616,
+          "religion": 0.9537210756722951
+        },
+        "train_s": 28.713452100753784,
+        "n_features": 23616,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": null,
+          "word_min_df": 5,
+          "word_max_df": 0.95,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "word n=(1, 2) max=None min_df=2 max_df=0.6",
+        "accuracy": 0.8470230334637114,
+        "macro_f1": 0.8373414383989134,
+        "weighted_f1": 0.8456079951477685,
+        "macro_precision": 0.8365021263372361,
+        "macro_recall": 0.8385121040479717,
+        "per_class_f1": {
+          "age": 0.9655172413793104,
+          "ethnicity": 0.9779708346261248,
+          "gender": 0.881213686249193,
+          "not_cyberbullying": 0.6270753512132823,
+          "other_cyberbullying": 0.6212182331585316,
+          "religion": 0.9510532837670385
+        },
+        "per_class_precision": {
+          "age": 0.9503030303030303,
+          "ethnicity": 0.9656862745098039,
+          "gender": 0.8992094861660079,
+          "not_cyberbullying": 0.6360103626943006,
+          "other_cyberbullying": 0.6255077173030057,
+          "religion": 0.9422958870472683
+        },
+        "per_class_recall": {
+          "age": 0.981226533166458,
+          "ethnicity": 0.9905719673161534,
+          "gender": 0.8639240506329114,
+          "not_cyberbullying": 0.6183879093198993,
+          "other_cyberbullying": 0.6169871794871795,
+          "religion": 0.9599749843652282
+        },
+        "train_s": 26.5303053855896,
+        "n_features": 72105,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": null,
+          "word_min_df": 2,
+          "word_max_df": 0.6,
+          "use_char": false,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "+char_wb (3, 5) max=30000 min_df=3",
+        "accuracy": 0.8483268144285093,
+        "macro_f1": 0.8391479407267259,
+        "weighted_f1": 0.84722846834461,
+        "macro_precision": 0.838158868536417,
+        "macro_recall": 0.8404101934367921,
+        "per_class_f1": {
+          "age": 0.9675425038639877,
+          "ethnicity": 0.9831670822942643,
+          "gender": 0.8826923076923077,
+          "not_cyberbullying": 0.6215344938749194,
+          "other_cyberbullying": 0.6280729579698652,
+          "religion": 0.9518782986650108
+        },
+        "per_class_precision": {
+          "age": 0.9560171044593769,
+          "ethnicity": 0.9752628324056896,
+          "gender": 0.8941558441558441,
+          "not_cyberbullying": 0.6367239101717305,
+          "other_cyberbullying": 0.6216640502354788,
+          "religion": 0.9451294697903823
+        },
+        "per_class_recall": {
+          "age": 0.9793491864831039,
+          "ethnicity": 0.9912005028284098,
+          "gender": 0.8715189873417721,
+          "not_cyberbullying": 0.6070528967254408,
+          "other_cyberbullying": 0.6346153846153846,
+          "religion": 0.9587242026266416
+        },
+        "train_s": 41.086386919021606,
+        "n_features": 102105,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 100000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": true,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 30000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "+char_wb (3, 5) max=50000 min_df=3",
+        "accuracy": 0.8471316818774446,
+        "macro_f1": 0.8378375088464495,
+        "weighted_f1": 0.8460611480605194,
+        "macro_precision": 0.8369105699117653,
+        "macro_recall": 0.8390002003911013,
+        "per_class_f1": {
+          "age": 0.9669038045159295,
+          "ethnicity": 0.9825653798256538,
+          "gender": 0.8832584990378448,
+          "not_cyberbullying": 0.6195372750642674,
+          "other_cyberbullying": 0.6229116945107399,
+          "religion": 0.9518484001242622
+        },
+        "per_class_precision": {
+          "age": 0.9559633027522936,
+          "ethnicity": 0.97347316471314,
+          "gender": 0.8953185955786735,
+          "not_cyberbullying": 0.6325459317585301,
+          "other_cyberbullying": 0.6184834123222749,
+          "religion": 0.945679012345679
+        },
+        "per_class_recall": {
+          "age": 0.9780976220275344,
+          "ethnicity": 0.9918290383406663,
+          "gender": 0.8715189873417721,
+          "not_cyberbullying": 0.6070528967254408,
+          "other_cyberbullying": 0.6274038461538461,
+          "religion": 0.9580988117573483
+        },
+        "train_s": 40.34684729576111,
+        "n_features": 122105,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 100000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": true,
+          "char_ngram": [
+            3,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "+char_wb (2, 5) max=50000 min_df=3",
+        "accuracy": 0.8480008691873099,
+        "macro_f1": 0.8389878946822007,
+        "weighted_f1": 0.846926339350287,
+        "macro_precision": 0.8379173156927586,
+        "macro_recall": 0.8404395658976705,
+        "per_class_f1": {
+          "age": 0.9672029702970297,
+          "ethnicity": 0.983790523690773,
+          "gender": 0.881562099871959,
+          "not_cyberbullying": 0.6164828033744322,
+          "other_cyberbullying": 0.6318271119842829,
+          "religion": 0.953061858874728
+        },
+        "per_class_precision": {
+          "age": 0.956548347613219,
+          "ethnicity": 0.9758812615955473,
+          "gender": 0.8918393782383419,
+          "not_cyberbullying": 0.6358768406961178,
+          "other_cyberbullying": 0.6198920585967618,
+          "religion": 0.9474660074165636
+        },
+        "per_class_recall": {
+          "age": 0.9780976220275344,
+          "ethnicity": 0.9918290383406663,
+          "gender": 0.8715189873417721,
+          "not_cyberbullying": 0.5982367758186398,
+          "other_cyberbullying": 0.6442307692307693,
+          "religion": 0.9587242026266416
+        },
+        "train_s": 47.11138153076172,
+        "n_features": 122105,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 100000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": true,
+          "char_ngram": [
+            2,
+            5
+          ],
+          "char_max": 50000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "+char_wb (3, 6) max=100000 min_df=3",
+        "accuracy": 0.8470230334637114,
+        "macro_f1": 0.8377128436413191,
+        "weighted_f1": 0.8458588582329002,
+        "macro_precision": 0.8367003884325085,
+        "macro_recall": 0.8390093510399707,
+        "per_class_f1": {
+          "age": 0.9660284126003706,
+          "ethnicity": 0.9822485207100592,
+          "gender": 0.8826170622193714,
+          "not_cyberbullying": 0.6196002578981302,
+          "other_cyberbullying": 0.6248511314013497,
+          "religion": 0.9509316770186336
+        },
+        "per_class_precision": {
+          "age": 0.9536585365853658,
+          "ethnicity": 0.9734567901234568,
+          "gender": 0.8946684005201561,
+          "not_cyberbullying": 0.6347424042272127,
+          "other_cyberbullying": 0.6191974822974036,
+          "religion": 0.9444787168414559
+        },
+        "per_class_recall": {
+          "age": 0.9787234042553191,
+          "ethnicity": 0.9912005028284098,
+          "gender": 0.8708860759493671,
+          "not_cyberbullying": 0.6051637279596978,
+          "other_cyberbullying": 0.6306089743589743,
+          "religion": 0.957473420888055
+        },
+        "train_s": 45.806396484375,
+        "n_features": 149731,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 100000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": true,
+          "char_ngram": [
+            3,
+            6
+          ],
+          "char_max": 100000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      },
+      {
+        "name": "+char_wb (4, 6) max=100000 min_df=3",
+        "accuracy": 0.8461538461538461,
+        "macro_f1": 0.8368285663219143,
+        "weighted_f1": 0.8449416668717784,
+        "macro_precision": 0.8358591375926658,
+        "macro_recall": 0.8380537432513382,
+        "per_class_f1": {
+          "age": 0.9648148148148148,
+          "ethnicity": 0.9800871188550093,
+          "gender": 0.8802568218298555,
+          "not_cyberbullying": 0.6199807259877931,
+          "other_cyberbullying": 0.6249002394253791,
+          "religion": 0.9509316770186336
+        },
+        "per_class_precision": {
+          "age": 0.9518879415347138,
+          "ethnicity": 0.9704251386321626,
+          "gender": 0.8931596091205212,
+          "not_cyberbullying": 0.6327868852459017,
+          "other_cyberbullying": 0.6224165341812401,
+          "religion": 0.9444787168414559
+        },
+        "per_class_recall": {
+          "age": 0.9780976220275344,
+          "ethnicity": 0.9899434318038969,
+          "gender": 0.8677215189873417,
+          "not_cyberbullying": 0.6076826196473551,
+          "other_cyberbullying": 0.6274038461538461,
+          "religion": 0.957473420888055
+        },
+        "train_s": 35.105220079422,
+        "n_features": 143274,
+        "cfg": {
+          "text_key": "neg",
+          "word_ngram": [
+            1,
+            2
+          ],
+          "word_max": 100000,
+          "word_min_df": 2,
+          "word_max_df": 0.95,
+          "use_char": true,
+          "char_ngram": [
+            4,
+            6
+          ],
+          "char_max": 100000,
+          "char_min_df": 3,
+          "char_max_df": 0.999,
+          "use_sentiment": true
+        }
+      }
+    ],
+    "best_feature_cfg": {
+      "text_key": "neg",
+      "word_ngram": [
+        1,
+        2
+      ],
+      "word_max": 100000,
+      "word_min_df": 2,
+      "word_max_df": 0.95,
+      "use_char": true,
+      "char_ngram": [
+        3,
+        5
+      ],
+      "char_max": 30000,
+      "char_min_df": 3,
+      "char_max_df": 0.999,
+      "use_sentiment": true
+    },
+    "best_feature_name": "+char_wb (3, 5) max=30000 min_df=3",
+    "best_word_cfg": {
+      "text_key": "neg",
+      "word_ngram": [
+        1,
+        2
+      ],
+      "word_max": 100000,
+      "word_min_df": 2,
+      "word_max_df": 0.95,
+      "use_char": false,
+      "char_ngram": [
+        3,
+        5
+      ],
+      "char_max": 50000,
+      "char_min_df": 3,
+      "char_max_df": 0.999,
+      "use_sentiment": true
+    }
+  },
+  "models": {
+    "generated": "2026-10-02T13:47:16.226894",
+    "feature_cfg": {
+      "text_key": "neg",
+      "word_ngram": [
+        1,
+        2
+      ],
+      "word_max": 100000,
+      "word_min_df": 2,
+      "word_max_df": 0.95,
+      "use_char": true,
+      "char_ngram": [
+        3,
+        5
+      ],
+      "char_max": 30000,
+      "char_min_df": 3,
+      "char_max_df": 0.999,
+      "use_sentiment": true
+    },
+    "n_dev": 36813,
+    "folds": 5,
+    "results": {
+      "LinearSVC C=0.25": {
+        "metrics": {
+          "accuracy": 0.849210876592508,
+          "macro_f1": 0.8409096730995632,
+          "weighted_f1": 0.849254494888633,
+          "macro_precision": 0.8411545023380325,
+          "macro_recall": 0.841107564041495,
+          "per_class_f1": {
+            "age": 0.9661277906081601,
+            "ethnicity": 0.9816046966731898,
+            "gender": 0.8841657810839533,
+            "not_cyberbullying": 0.6334306223870001,
+            "other_cyberbullying": 0.6225165562913907,
+            "religion": 0.9576125915536855
+          },
+          "per_class_precision": {
+            "age": 0.951189934818857,
+            "ethnicity": 0.9777015437392796,
+            "gender": 0.9142857142857143,
+            "not_cyberbullying": 0.6345819503714241,
+            "other_cyberbullying": 0.6146788990825688,
+            "religion": 0.9544889717303511
+          },
+          "per_class_recall": {
+            "age": 0.9815423119036446,
+            "ethnicity": 0.9855391386356491,
+            "gender": 0.8559670781893004,
+            "not_cyberbullying": 0.6322834645669292,
+            "other_cyberbullying": 0.6305566680016019,
+            "religion": 0.9607567229518449
+          },
+          "tox_auc": 0.9233266120433695,
+          "tox_recall@2pctFP": 0.6834520565932443,
+          "log_loss": 0.6788036688748801,
+          "train_s": 20.804085969924927
+        },
+        "cm": [
+          [
+            6275,
+            7,
+            7,
+            56,
+            46,
+            2
+          ],
+          [
+            7,
+            6270,
+            10,
+            25,
+            36,
+            14
+          ],
+          [
+            17,
+            13,
+            5408,
+            565,
+            299,
+            16
+          ],
+          [
+            225,
+            68,
+            257,
+            4015,
+            1547,
+            238
+          ],
+          [
+            70,
+            39,
+            210,
+            1503,
+            3149,
+            23
+          ],
+          [
+            3,
+            16,
+            23,
+            163,
+            46,
+            6145
+          ]
+        ],
+        "folds": 5
+      },
+      "LinearSVC C=0.5": {
+        "metrics": {
+          "accuracy": 0.8482057968652378,
+          "macro_f1": 0.8396698684373312,
+          "weighted_f1": 0.8481828280468695,
+          "macro_precision": 0.8397104640477325,
+          "macro_recall": 0.8399517578153808,
+          "per_class_f1": {
+            "age": 0.9670397529911231,
+            "ethnicity": 0.9816018163313239,
+            "gender": 0.8854750873770625,
+            "not_cyberbullying": 0.6301543332014247,
+            "other_cyberbullying": 0.6167522718293165,
+            "religion": 0.9569959488937364
+          },
+          "per_class_precision": {
+            "age": 0.9545870161536117,
+            "ethnicity": 0.9778505693339573,
+            "gender": 0.910108604845447,
+            "not_cyberbullying": 0.6334128878281623,
+            "other_cyberbullying": 0.6085769980506822,
+            "religion": 0.9537267080745342
+          },
+          "per_class_recall": {
+            "age": 0.979821679962459,
+            "ethnicity": 0.9853819553599497,
+            "gender": 0.8621399176954733,
+            "not_cyberbullying": 0.6269291338582678,
+            "other_cyberbullying": 0.6251501802162596,
+            "religion": 0.960287679799875
+          },
+          "tox_auc": 0.9201828628559598,
+          "tox_recall@2pctFP": 0.6617207760233726,
+          "log_loss": 0.6381821446360628,
+          "train_s": 29.36484169960022
+        },
+        "cm": [
+          [
+            6264,
+            7,
+            8,
+            64,
+            47,
+            3
+          ],
+          [
+            6,
+            6269,
+            13,
+            25,
+            36,
+            13
+          ],
+          [
+            17,
+            15,
+            5447,
+            520,
+            303,
+            16
+          ],
+          [
+            204,
+            68,
+            280,
+            3981,
+            1573,
+            244
+          ],
+          [
+            67,
+            40,
+            213,
+            1530,
+            3122,
+            22
+          ],
+          [
+            4,
+            12,
+            24,
+            165,
+            49,
+            6142
+          ]
+        ],
+        "folds": 5
+      },
+      "LogReg C=1": {
+        "metrics": {
+          "accuracy": 0.8476081818922663,
+          "macro_f1": 0.8403179150697412,
+          "weighted_f1": 0.8489049922078102,
+          "macro_precision": 0.8420087279453927,
+          "macro_recall": 0.8392742539572812,
+          "per_class_f1": {
+            "age": 0.9675868486352357,
+            "ethnicity": 0.9844290657439446,
+            "gender": 0.8813308078728486,
+            "not_cyberbullying": 0.6375875067312871,
+            "other_cyberbullying": 0.6154455445544554,
+            "religion": 0.9555277168806765
+          },
+          "per_class_precision": {
+            "age": 0.9594033522989389,
+            "ethnicity": 0.9850487881649355,
+            "gender": 0.9186266094420601,
+            "not_cyberbullying": 0.6232516167844788,
+            "other_cyberbullying": 0.6086956521739131,
+            "religion": 0.9570263488080301
+          },
+          "per_class_recall": {
+            "age": 0.9759111528234006,
+            "ethnicity": 0.9838101226029551,
+            "gender": 0.8469452358341247,
+            "not_cyberbullying": 0.6525984251968504,
+            "other_cyberbullying": 0.6223468161794153,
+            "religion": 0.9540337711069419
+          },
+          "tox_auc": 0.9277900620890037,
+          "tox_recall@2pctFP": 0.6923152677018022,
+          "log_loss": 0.39979731038612953,
+          "train_s": 230.82222294807434
+        },
+        "cm": [
+          [
+            6239,
+            6,
+            9,
+            89,
+            47,
+            3
+          ],
+          [
+            7,
+            6259,
+            10,
+            34,
+            37,
+            15
+          ],
+          [
+            15,
+            12,
+            5351,
+            598,
+            326,
+            16
+          ],
+          [
+            174,
+            43,
+            236,
+            4144,
+            1544,
+            209
+          ],
+          [
+            65,
+            19,
+            200,
+            1571,
+            3108,
+            31
+          ],
+          [
+            3,
+            15,
+            19,
+            213,
+            44,
+            6102
+          ]
+        ],
+        "folds": 5
+      },
+      "LogReg C=4": {
+        "metrics": {
+          "accuracy": 0.8462228017276505,
+          "macro_f1": 0.8386452406876747,
+          "weighted_f1": 0.8473385168048563,
+          "macro_precision": 0.8398528316039254,
+          "macro_recall": 0.8378335901561146,
+          "per_class_f1": {
+            "age": 0.9676015849584337,
+            "ethnicity": 0.9847460292498821,
+            "gender": 0.8831741366642175,
+            "not_cyberbullying": 0.6313667726180324,
+            "other_cyberbullying": 0.6108861009582139,
+            "religion": 0.9540968196772678
+          },
+          "per_class_precision": {
+            "age": 0.9612534732942266,
+            "ethnicity": 0.9852108244178729,
+            "gender": 0.9119878603945372,
+            "not_cyberbullying": 0.621774316689571,
+            "other_cyberbullying": 0.6028465587833886,
+            "religion": 0.9560439560439561
+          },
+          "per_class_recall": {
+            "age": 0.9740340997966526,
+            "ethnicity": 0.9842816724300535,
+            "gender": 0.8561253561253561,
+            "not_cyberbullying": 0.641259842519685,
+            "other_cyberbullying": 0.619142971565879,
+            "religion": 0.9521575984990619
+          },
+          "tox_auc": 0.9254035397530139,
+          "tox_recall@2pctFP": 0.6918556937924696,
+          "log_loss": 0.38604654318596043,
+          "train_s": 292.31706619262695
+        },
+        "cm": [
+          [
+            6227,
+            6,
+            8,
+            102,
+            46,
+            4
+          ],
+          [
+            7,
+            6262,
+            14,
+            31,
+            34,
+            14
+          ],
+          [
+            16,
+            12,
+            5409,
+            538,
+            326,
+            17
+          ],
+          [
+            166,
+            44,
+            268,
+            4072,
+            1582,
+            218
+          ],
+          [
+            57,
+            18,
+            209,
+            1591,
+            3092,
+            27
+          ],
+          [
+            5,
+            14,
+            23,
+            215,
+            49,
+            6090
+          ]
+        ],
+        "folds": 5
+      },
+      "LogReg C=1 balanced": {
+        "metrics": {
+          "accuracy": 0.8478526607448456,
+          "macro_f1": 0.8414987098453913,
+          "weighted_f1": 0.8495051897301523,
+          "macro_precision": 0.8432644706469509,
+          "macro_recall": 0.8416733221877427,
+          "per_class_f1": {
+            "age": 0.9683426443202979,
+            "ethnicity": 0.9849570764747578,
+            "gender": 0.8816029143897997,
+            "not_cyberbullying": 0.6253525666854702,
+            "other_cyberbullying": 0.6323788342136966,
+            "religion": 0.9563582229883256
+          },
+          "per_class_precision": {
+            "age": 0.9607390300230947,
+            "ethnicity": 0.9870560378847671,
+            "gender": 0.9243055555555556,
+            "not_cyberbullying": 0.640369697969962,
+            "other_cyberbullying": 0.5885803001552528,
+            "religion": 0.9585362022930737
+          },
+          "per_class_recall": {
+            "age": 0.9760675739089629,
+            "ethnicity": 0.9828670229487583,
+            "gender": 0.8426717315606205,
+            "not_cyberbullying": 0.6110236220472441,
+            "other_cyberbullying": 0.6832198638366039,
+            "religion": 0.9541901188242652
+          },
+          "tox_auc": 0.9270928796802936,
+          "tox_recall@2pctFP": 0.6898204379082822,
+          "log_loss": 0.4009420245609014,
+          "train_s": 227.92061257362366
+        },
+        "cm": [
+          [
+            6240,
+            5,
+            6,
+            85,
+            54,
+            3
+          ],
+          [
+            7,
+            6253,
+            8,
+            32,
+            48,
+            14
+          ],
+          [
+            14,
+            10,
+            5324,
+            555,
+            399,
+            16
+          ],
+          [
+            172,
+            36,
+            228,
+            3880,
+            1828,
+            206
+          ],
+          [
+            59,
+            17,
+            175,
+            1306,
+            3412,
+            25
+          ],
+          [
+            3,
+            14,
+            19,
+            201,
+            56,
+            6103
+          ]
+        ],
+        "folds": 5
+      },
+      "LinearSVC C=0.5 balanced": {
+        "metrics": {
+          "accuracy": 0.8478254964278923,
+          "macro_f1": 0.8396668146995085,
+          "weighted_f1": 0.8479804479972638,
+          "macro_precision": 0.8396965476307671,
+          "macro_recall": 0.840353164996639,
+          "per_class_f1": {
+            "age": 0.9672637430512662,
+            "ethnicity": 0.9821344616831218,
+            "gender": 0.8850696424207868,
+            "not_cyberbullying": 0.6246981162453711,
+            "other_cyberbullying": 0.6221708562072619,
+            "religion": 0.9566640685892439
+          },
+          "per_class_precision": {
+            "age": 0.9550236316511663,
+            "ethnicity": 0.97921875,
+            "gender": 0.9117301560664541,
+            "not_cyberbullying": 0.6389986824769434,
+            "other_cyberbullying": 0.5993690851735016,
+            "religion": 0.9538389804165371
+          },
+          "per_class_recall": {
+            "age": 0.979821679962459,
+            "ethnicity": 0.9850675888085507,
+            "gender": 0.8599240265906932,
+            "not_cyberbullying": 0.6110236220472441,
+            "other_cyberbullying": 0.6467761313576291,
+            "religion": 0.9595059412132583
+          },
+          "tox_auc": 0.9196788669150985,
+          "tox_recall@2pctFP": 0.6537438860256705,
+          "log_loss": 0.6374581387169937,
+          "train_s": 28.819164276123047
+        },
+        "cm": [
+          [
+            6264,
+            8,
+            8,
+            62,
+            48,
+            3
+          ],
+          [
+            6,
+            6267,
+            13,
+            25,
+            38,
+            13
+          ],
+          [
+            17,
+            15,
+            5433,
+            504,
+            333,
+            16
+          ],
+          [
+            204,
+            62,
+            275,
+            3880,
+            1686,
+            243
+          ],
+          [
+            64,
+            36,
+            207,
+            1435,
+            3230,
+            22
+          ],
+          [
+            4,
+            12,
+            23,
+            166,
+            54,
+            6137
+          ]
+        ],
+        "folds": 5
+      },
+      "SoftVote SVC+LR": {
+        "metrics": {
+          "accuracy": 0.8486404259364898,
+          "macro_f1": 0.8412493126863723,
+          "weighted_f1": 0.8496859829713569,
+          "macro_precision": 0.8425393437804836,
+          "macro_recall": 0.840540690767611,
+          "per_class_f1": {
+            "age": 0.967412338416286,
+            "ethnicity": 0.9842816724300535,
+            "gender": 0.8824013157894737,
+            "not_cyberbullying": 0.637195594850318,
+            "other_cyberbullying": 0.6203904555314533,
+            "religion": 0.9558144991006491
+          },
+          "per_class_precision": {
+            "age": 0.9575543977934416,
+            "ethnicity": 0.9842816724300535,
+            "gender": 0.9183498801780212,
+            "not_cyberbullying": 0.6277506112469438,
+            "other_cyberbullying": 0.6111111111111112,
+            "religion": 0.9561883899233297
+          },
+          "per_class_recall": {
+            "age": 0.9774753636790239,
+            "ethnicity": 0.9842816724300535,
+            "gender": 0.8491611269389047,
+            "not_cyberbullying": 0.6469291338582677,
+            "other_cyberbullying": 0.6299559471365639,
+            "religion": 0.9554409005628518
+          },
+          "tox_auc": 0.9272683397259255,
+          "tox_recall@2pctFP": 0.6898532646160916,
+          "log_loss": 0.4929598257557556
+        },
+        "cm": [
+          [
+            6249,
+            5,
+            10,
+            79,
+            47,
+            3
+          ],
+          [
+            7,
+            6262,
+            9,
+            34,
+            36,
+            14
+          ],
+          [
+            15,
+            10,
+            5365,
+            590,
+            321,
+            17
+          ],
+          [
+            188,
+            48,
+            238,
+            4108,
+            1551,
+            217
+          ],
+          [
+            64,
+            22,
+            199,
+            1534,
+            3146,
+            29
+          ],
+          [
+            3,
+            15,
+            21,
+            199,
+            47,
+            6111
+          ]
+        ],
+        "members": [
+          "LinearSVC C=0.25",
+          "LogReg C=1"
+        ],
+        "weights": [
+          0.4,
+          0.6
+        ]
+      }
+    }
+  },
+  "errors": {
+    "metrics": {
+      "accuracy": 0.8454434333831319,
+      "macro_f1": 0.8365367480382172,
+      "weighted_f1": 0.8460780712359172,
+      "macro_precision": 0.8372501817698063,
+      "macro_recall": 0.836040064044223,
+      "per_class_f1": {
+        "age": 0.9705654531371031,
+        "ethnicity": 0.9811912225705329,
+        "gender": 0.8908649959579629,
+        "not_cyberbullying": 0.6289945440374123,
+        "other_cyberbullying": 0.5857782197911486,
+        "religion": 0.9618260527351437
+      },
+      "per_class_precision": {
+        "age": 0.9616270145817345,
+        "ethnicity": 0.978125,
+        "gender": 0.9107438016528926,
+        "not_cyberbullying": 0.6226851851851852,
+        "other_cyberbullying": 0.5820158102766798,
+        "religion": 0.9683042789223455
+      },
+      "per_class_recall": {
+        "age": 0.9796716184519155,
+        "ethnicity": 0.9842767295597484,
+        "gender": 0.8718354430379747,
+        "not_cyberbullying": 0.6354330708661418,
+        "other_cyberbullying": 0.5895895895895896,
+        "religion": 0.9554339327599687
+      }
+    },
+    "cm": [
+      [
+        1253,
+        0,
+        1,
+        12,
+        13,
+        0
+      ],
+      [
+        2,
+        1252,
+        2,
+        6,
+        6,
+        4
+      ],
+      [
+        2,
+        2,
+        1102,
+        105,
+        50,
+        3
+      ],
+      [
+        31,
+        19,
+        45,
+        807,
+        338,
+        30
+      ],
+      [
+        15,
+        6,
+        56,
+        330,
+        589,
+        3
+      ],
+      [
+        0,
+        1,
+        4,
+        36,
+        16,
+        1222
+      ]
+    ],
+    "negation_ablation": {
+      "v1 preprocessing": {
+        "accuracy": 0.8378378378378378,
+        "negation_subset_accuracy": 0.8931980906921241,
+        "n_negation": 1676
+      },
+      "v2 preprocessing": {
+        "accuracy": 0.8454434333831319,
+        "negation_subset_accuracy": 0.902744630071599,
+        "n_negation": 1676
+      }
+    },
+    "accuracy_by_length": {
+      "0-60": {
+        "n": 1514,
+        "accuracy": 0.702113606340819
+      },
+      "60-100": {
+        "n": 1637,
+        "accuracy": 0.8020769700671961
+      },
+      "100-150": {
+        "n": 1745,
+        "accuracy": 0.8234957020057306
+      },
+      "150-+": {
+        "n": 2467,
+        "accuracy": 0.977705715443859
+      }
+    },
+    "top_pairs": [
+      {
+        "count": "338",
+        "true": "not_cyberbullying",
+        "pred": "other_cyberbullying"
+      },
+      {
+        "count": "330",
+        "true": "other_cyberbullying",
+        "pred": "not_cyberbullying"
+      },
+      {
+        "count": "105",
+        "true": "gender",
+        "pred": "not_cyberbullying"
+      },
+      {
+        "count": "56",
+        "true": "other_cyberbullying",
+        "pred": "gender"
+      },
+      {
+        "count": "50",
+        "true": "gender",
+        "pred": "other_cyberbullying"
+      },
+      {
+        "count": "45",
+        "true": "not_cyberbullying",
+        "pred": "gender"
+      },
+      {
+        "count": "36",
+        "true": "religion",
+        "pred": "not_cyberbullying"
+      },
+      {
+        "count": "31",
+        "true": "not_cyberbullying",
+        "pred": "age"
+      },
+      {
+        "count": "30",
+        "true": "not_cyberbullying",
+        "pred": "religion"
+      },
+      {
+        "count": "19",
+        "true": "not_cyberbullying",
+        "pred": "ethnicity"
+      },
+      {
+        "count": "16",
+        "true": "religion",
+        "pred": "other_cyberbullying"
+      },
+      {
+        "count": "15",
+        "true": "other_cyberbullying",
+        "pred": "age"
+      }
+    ]
+  },
+  "final": {
+    "generated": "2026-10-02T15:16:16.102000",
+    "model": "LogReg C=1 balanced",
+    "feature_cfg": {
+      "text_key": "neg",
+      "word_ngram": [
+        1,
+        2
+      ],
+      "word_max": 100000,
+      "word_min_df": 2,
+      "word_max_df": 0.95,
+      "use_char": true,
+      "char_ngram": [
+        3,
+        5
+      ],
+      "char_max": 30000,
+      "char_min_df": 3,
+      "char_max_df": 0.999,
+      "use_sentiment": true
+    },
+    "fit_seconds": 3544.458098888397,
+    "test_metrics": {
+      "accuracy": 0.8496305953933072,
+      "macro_f1": 0.8423121348713672,
+      "weighted_f1": 0.8507422545320127,
+      "macro_precision": 0.843544810745835,
+      "macro_recall": 0.8428346030205868,
+      "per_class_f1": {
+        "age": 0.9680589680589681,
+        "ethnicity": 0.9769933816577372,
+        "gender": 0.8858267716535433,
+        "not_cyberbullying": 0.6412512218963832,
+        "other_cyberbullying": 0.6216921356690273,
+        "religion": 0.9600503302925448
+      },
+      "per_class_precision": {
+        "age": 0.9511164755582378,
+        "ethnicity": 0.9791535060012634,
+        "gender": 0.9196185286103542,
+        "not_cyberbullying": 0.6639676113360324,
+        "other_cyberbullying": 0.5815899581589958,
+        "religion": 0.9658227848101266
+      },
+      "per_class_recall": {
+        "age": 0.9856160100062539,
+        "ethnicity": 0.9748427672955975,
+        "gender": 0.8544303797468354,
+        "not_cyberbullying": 0.6200378071833649,
+        "other_cyberbullying": 0.6677341873498799,
+        "religion": 0.9543464665415885
+      },
+      "tox_auc": 0.9315815475598103,
+      "tox_recall@2pctFP": 0.7186556387029014,
+      "log_loss": 0.389806956527701
+    },
+    "test_cm": [
+      [
+        1576,
+        3,
+        0,
+        12,
+        7,
+        1
+      ],
+      [
+        3,
+        1550,
+        3,
+        15,
+        18,
+        1
+      ],
+      [
+        5,
+        6,
+        1350,
+        101,
+        110,
+        8
+      ],
+      [
+        50,
+        11,
+        55,
+        984,
+        450,
+        37
+      ],
+      [
+        21,
+        10,
+        58,
+        319,
+        834,
+        7
+      ],
+      [
+        2,
+        3,
+        2,
+        51,
+        15,
+        1526
+      ]
+    ],
+    "baseline_test_metrics": {
+      "accuracy": 0.8435462842242504,
+      "macro_f1": 0.8386537679320926,
+      "weighted_f1": 0.8470745078758857,
+      "macro_precision": 0.8436973763461101,
+      "macro_recall": 0.8385594853156818,
+      "per_class_f1": {
+        "age": 0.9787367104440275,
+        "ethnicity": 0.9796825396825397,
+        "gender": 0.881592039800995,
+        "not_cyberbullying": 0.6152317880794702,
+        "other_cyberbullying": 0.6189151599443672,
+        "religion": 0.957764369641156
+      },
+      "per_class_precision": {
+        "age": 0.9787367104440275,
+        "ethnicity": 0.9891025641025641,
+        "gender": 0.9261324041811847,
+        "not_cyberbullying": 0.6482903000697837,
+        "other_cyberbullying": 0.547019053472649,
+        "religion": 0.9729032258064516
+      },
+      "per_class_recall": {
+        "age": 0.9787367104440275,
+        "ethnicity": 0.970440251572327,
+        "gender": 0.8411392405063292,
+        "not_cyberbullying": 0.5853812224322621,
+        "other_cyberbullying": 0.7125700560448359,
+        "religion": 0.943089430894309
+      },
+      "tox_auc": 0.9333041395234137,
+      "tox_recall@2pctFP": 0.763423920178548,
+      "log_loss": 0.36333373188972473
+    }
+  }
+}

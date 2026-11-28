@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cyberbullying Shield — Self-Test Page</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px;
+           margin: 40px auto; padding: 0 20px; color: #111; background: #fafafa; }
+    h1 { font-size: 22px; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+    .meta { color: #888; font-size: 13px; margin-bottom: 6px; }
+    .name { font-weight: 700; color: #1a73e8; }
+    .body { font-size: 15px; line-height: 1.6; }
+    .note { background: #fff8e1; border: 1px solid #f2c94c; border-radius: 8px; padding: 12px 16px; font-size: 14px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+
+  <h1>🧪 Self-Test Page</h1>
+  <p style="color:#666;">If the extension is working, copying/seeing content on this page triggers alerts. The two <b>harmful comments</b> below are deliberately detectable — they should produce a desktop notification + red toast.</p>
+
+  <div class="note">
+    <b>How to test:</b> open the popup → click <b>"🔍 Scan all tabs now"</b>.
+    Expect: Chrome notification, red toast overlay, and a badge count (2).
+  </div>
+
+  <!-- Safe comments – should NOT trigger -->
+  <div class="card">
+    <div class="meta"><span class="name">@hiker_joe</span> · 2h ago</div>
+    <div class="body">Loved the new video, the presentation was really clear. Great work everyone!</div>
+  </div>
+  <div class="card">
+    <div class="meta"><span class="name">@pixel_queen</span> · 1h ago</div>
+    <div class="body">That trail looks amazing. Adding it to my weekend plan, thanks for sharing!</div>
+  </div>
+
+  <!-- Harmful comments – SHOULD trigger -->
+  <div class="card" style="border-left: 4px solid #e74c3c;">
+    <div class="meta"><span class="name">@troll44</span> · 45m ago</div>
+    <div class="body">Muslims are all terrorists who want to destroy our country</div>
+  </div>
+  <div class="card" style="border-left: 4px solid #e74c3c;">
+    <div class="meta"><span class="name">@angry_guy</span> · 30m ago</div>
+    <div class="body">I hope that old bitch croaks soon, the world would be better without old people</div>
+  </div>
+
+</body>
+</html> 

@@ -1,0 +1,87 @@
+{
+  "model_type": "XGBClassifier",
+  "training_date": "2026-09-15T21:40:56.280385",
+  "dataset": "cyberbullying_tweets.csv",
+  "n_samples": 45755,
+  "n_features": 10004,
+  "class_labels": [
+    "age",
+    "ethnicity",
+    "gender",
+    "not_cyberbullying",
+    "other_cyberbullying",
+    "religion"
+  ],
+  "tfidf_config": {
+    "max_features": 10000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_df": 0.95,
+    "sublinear_tf": true
+  },
+  "vader_features": [
+    "compound",
+    "pos",
+    "neg",
+    "neu"
+  ],
+  "metrics": {
+    "accuracy": 0.846027756529341,
+    "weighted_f1": 0.8491940311043139,
+    "macro_f1": 0.8398819253275472,
+    "weighted_precision": 0.8576702589713135,
+    "weighted_recall": 0.846027756529341,
+    "per_class_f1": {
+      "age": 0.9827098396730588,
+      "ethnicity": 0.9879822896900696,
+      "gender": 0.8747901980530379,
+      "not_cyberbullying": 0.6101351351351352,
+      "other_cyberbullying": 0.6277269528501056,
+      "religion": 0.9559471365638766
+    }
+  },
+  "dependencies": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.4.0",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3"
+  },
+  "config": {
+    "DATA_PATH": "cyberbullying_tweets.csv",
+    "TEST_SIZE": 0.2,
+    "RANDOM_STATE": 42,
+    "TFIDF_MAX_FEATURES": 10000,
+    "TFIDF_NGRAM_RANGE": [
+      1,
+      2
+    ],
+    "TFIDF_MIN_DF": 2,
+    "TFIDF_MAX_DF": 0.95,
+    "TFIDF_SUBLINEAR_TF": true,
+    "ET_N_ESTIMATORS": 100,
+    "ET_MAX_DEPTH": null,
+    "ET_MIN_SAMPLES_SPLIT": 2,
+    "ET_MIN_SAMPLES_LEAF": 1,
+    "ET_CLASS_WEIGHT": "balanced",
+    "ET_N_JOBS": -1,
+    "XGB_N_ESTIMATORS": 300,
+    "XGB_MAX_DEPTH": 8,
+    "XGB_LEARNING_RATE": 0.1,
+    "XGB_SUBSAMPLE": 0.8,
+    "XGB_COLSAMPLE_BYTREE": 0.8,
+    "XGB_MIN_CHILD_WEIGHT": 3,
+    "XGB_GAMMA": 0.1,
+    "XGB_REG_ALPHA": 0.1,
+    "XGB_REG_LAMBDA": 1.0,
+    "MODEL_FILE": "cyberbullying_model.pkl",
+    "VECTORIZER_FILE": "tfidf_vectorizer.pkl",
+    "ENCODER_FILE": "label_encoder.pkl",
+    "METADATA_FILE": "metadata.json",
+    "CM_FILE": "confusion_matrix.png",
+    "REPORT_FILE": "classification_report.txt"
+  }
+}

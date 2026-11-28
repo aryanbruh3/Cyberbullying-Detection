@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cyberbullying Shield</title>
+  <style>
+    :root {
+      --bg: #0f1720; --card: #1b2530; --text: #e5e9f0;
+      --muted: #9aa5b1; --accent: #4c8dff;
+      --green: #2ecc71; --red: #e74c3c; --yellow: #f39c12; --border: #2c3a4a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 14px;
+    }
+    h1 { font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .subtitle { color: var(--muted); font-size: 11px; margin: 3px 0 12px; }
+
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 12px; margin-bottom: 10px;
+    }
+    .label { font-size: 13px; font-weight: 600; }
+    .switch { position: relative; width: 42px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: var(--border);
+      border-radius: 24px; cursor: pointer; transition: 0.2s;
+    }
+    .slider::before {
+      content: ""; position: absolute; width: 18px; height: 18px;
+      left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider::before { transform: translateX(18px); }
+
+    .btn {
+      width: 100%; border: none; border-radius: 8px; padding: 9px;
+      font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s;
+      background: var(--accent); color: #fff; margin-bottom: 8px;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+    .stats {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 12px; margin-bottom: 10px;
+    }
+    .stats .item { display: flex; justify-content: space-between; padding: 2px 0; }
+    .stats .item span:last-child { color: var(--muted); }
+
+    .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      margin-right: 5px;
+    }
+    .dot.on { background: var(--green); }
+    .dot.off { background: var(--red); }
+    .dot.idle { background: var(--muted); }
+
+    .detect-count { color: var(--red); font-weight: 700; font-size: 14px; }
+
+    textarea {
+      width: 100%; height: 68px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+      padding: 8px 10px; font-size: 13px; resize: none; margin-bottom: 8px;
+      font-family: inherit;
+    }
+
+    .status { display: none; background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 10px; font-size: 12px; margin-bottom: 10px; }
+    .status.show { display: block; }
+    .status.ok { border-color: var(--green); }
+    .status.warn { border-color: var(--yellow); }
+    .status.bad { border-color: var(--red); }
+
+    .footer { color: var(--muted); font-size: 10px; text-align: center; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <h1>🛡️ Cyberbullying Shield</h1>
+  <div class="subtitle">Scans all open tabs for toxic messages &amp; comments</div>
+
+  <!-- Master scanning toggle -->
+  <div class="row">
+    <span class="label">Scan all tabs</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <!-- Manual full scan -->
+  <button class="btn" id="scanBtn">🔍 Scan all tabs now</button>
+  <button class="btn secondary" id="testBtn">🧪 Test alert (no server needed)</button>
+
+  <!-- Live stats -->
+  <div class="stats">
+    <div class="item"><span>Server</span>
+      <span><span class="dot idle" id="serverDot"></span><span id="serverText">…</span></span></div>
+    <div class="item"><span>Tabs scanned</span><span id="tabCount">0</span></div>
+    <div class="item"><span>Snippets analyzed</span><span id="itemCount">0</span></div>
+    <div class="item"><span>Raw text found</span><span id="rawCount">0</span></div>
+    <div class="item"><span>Detections</span><span class="detect-count" id="detectCount">0</span></div>
+    <div class="item"><span>Last scan</span><span id="lastScan">never</span></div>
+  </div>
+  <button class="btn secondary" id="clearBtn">Reset detection counter</button>
+
+  <!-- Diagnostics readout (always visible) -->
+  <div class="stats" style="margin-top: 2px;">
+    <div class="item"><span style="font-weight:700;">🔎 Diagnostics for support</span>
+      <span style="display:flex; gap:6px;">
+        <button class="btn secondary" id="refreshDiag" style="padding:2px 8px; font-size:10px; margin:0;">Refresh</button>
+        <button class="btn secondary" id="copyDiag" style="padding:2px 8px; font-size:10px; margin:0;">Copy</button>
+      </span>
+    </div>
+  </div>
+  <pre id="diag" style="background:#0b1117; border:1px solid var(--border); border-radius:6px;
+    padding:8px; font-size:10px; white-space:pre-wrap; word-break:break-all;
+    max-height:220px; overflow:auto; margin:0 0 10px; color:#9fd6ff;"></pre>
+
+  <!-- Manual check box -->
+  <textarea id="input" placeholder="Paste or type text to check…"></textarea>
+  <button class="btn secondary" id="checkBtn">Check this text</button>
+  <div id="status" class="status"><span id="statusText"></span></div>
+
+  <div class="footer">Requires local server: python serve_agent.py</div>
+  <div class="footer" id="version" style="margin-top:4px;">version…</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

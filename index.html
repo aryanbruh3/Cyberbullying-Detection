@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyberbullying Detection System</title>
+  <style>
+    /* ================================================================
+       GLOBAL RESET & VARIABLES
+       ================================================================ */
+    :root {
+      --bg:        #0b1117;
+      --surface:   #151d27;
+      --card:      #1c2633;
+      --border:    #263243;
+      --text:      #e2e8f0;
+      --muted:     #7f8ea3;
+      --accent:    #4f8cff;
+      --green:     #2ecc71;
+      --yellow:    #f39c12;
+      --red:       #e74c3c;
+      --orange:    #e67e22;
+      --radius:    12px;
+      --shadow:    0 4px 20px rgba(0,0,0,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================================================================
+       HEADER
+       ================================================================ */
+    .header {
+      background: linear-gradient(135deg, #1a2332 0%, #111921 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .shield {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #fff;
+      flex-shrink: 0;
+    }
+    .header h1 { font-size: 18px; font-weight: 700; }
+    .header p  { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ================================================================
+       MAIN CARD
+       ================================================================ */
+    .container {
+      max-width: 780px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    /* ================================================================
+       INPUT AREA
+       ================================================================ */
+    .input-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 14px;
+      padding: 14px;
+      resize: vertical;
+      font-family: inherit;
+      line-height: 1.55;
+      transition: border-color 0.2s;
+    }
+    textarea:focus { outline: none; border-color: var(--accent); }
+    textarea::placeholder { color: var(--muted); }
+
+    /* ================================================================
+       BUTTONS
+       ================================================================ */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 28px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Example tags (pill buttons) */
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .example-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .example-tag:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ================================================================
+       RESULT PANEL
+       ================================================================ */
+    .result-panel {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .result-panel.show { display: block; }
+
+    /* Main verdict row */
+    .verdict-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .verdict-badge {
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+    .verdict-badge.safe   { background: rgba(46,204,113,0.15); color: var(--green);  }
+    .verdict-badge.warn   { background: rgba(243,156,18,0.15); color: var(--yellow); }
+    .verdict-badge.block  { background: rgba(231,76,60,0.15);  color: var(--red);    }
+    .verdict-badge.ban    { background: rgba(231,76,60,0.20);  color: #ff5555;      }
+
+    .confidence-bar-wrap {
+      flex: 1;
+    }
+    .confidence-label {
+      font-size: 12px; color: var(--muted); margin-bottom: 3px;
+    }
+    .confidence-track {
+      height: 8px;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .confidence-fill {
+      height: 100%;
+      border-radius: 8px;
+      transition: width 0.5s ease;
+    }
+
+    /* ================================================================
+       DETAILS GRID (probabilities + sentiment)
+       ================================================================ */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .details-grid { grid-template-columns: 1fr; }
+    }
+    .details-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .details-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Class probability bar */
+    .prob-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .prob-name {
+      width: 130px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--muted);
+    }
+    .prob-track {
+      flex: 1;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+    .prob-fill.top { background: var(--accent); }
+    .prob-pct {
+      width: 42px;
+      text-align: right;
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    /* Sentiment row */
+    .sent-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    .sent-metric {
+      font-size: 12px;
+    }
+    .sent-metric span { font-weight: 700; }
+    .compound-bar {
+      margin-top: 8px;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .compound-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.4s ease;
+    }
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================================================================
+       LOADING SPINNER
+       ================================================================ */
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--muted);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       HEADER
+       ================================================================ -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="shield">🛡️</div>
+      <div>
+        <h1>Cyberbullying Detection System</h1>
+        <p>Hybrid TF-IDF + VADER Sentiment | Extra Trees / XGBoost Classifier</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       MAIN CONTENT
+       ================================================================ -->
+  <main class="container">
+    <div class="card">
+
+      <!-- Text input -->
+      <div class="input-label">Enter or paste text to classify</div>
+      <textarea
+        id="textInput"
+        placeholder="Type or paste text here to check for cyberbullying..."
+      ></textarea>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="analyzeBtn" onclick="analyze()">
+          Analyze
+        </button>
+      </div>
+
+      <!-- Example text pills -->
+      <div class="examples">
+        {% for ex in examples %}
+        <span class="example-tag" onclick="setExample(this)">{{ ex }}</span>
+        {% endfor %}
+      </div>
+
+      <!-- ================================================================
+           RESULT PANEL (hidden until analysis runs)
+           ================================================================ -->
+      <div class="result-panel" id="resultPanel">
+
+        <!-- Verdict + confidence bar -->
+        <div class="verdict-row">
+          <div class="verdict-badge" id="verdictBadge">SAFE</div>
+          <div class="confidence-bar-wrap">
+            <div class="confidence-label" id="confidenceLabel">Confidence: 0%</div>
+            <div class="confidence-track">
+              <div class="confidence-fill" id="confidenceFill"
+                   style="width:0%; background:var(--green)"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details grid -->
+        <div class="details-grid">
+
+          <!-- Class probabilities -->
+          <div class="details-section">
+            <div class="details-title">Class Probabilities</div>
+            <div id="probContainer">
+              <!-- Filled by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Sentiment analysis -->
+          <div class="details-section">
+            <div class="details-title">Sentiment Analysis</div>
+            <div class="sent-row">
+              <div class="sent-metric">Compound: <span id="sentCompound">0.00</span></div>
+            </div>
+            <div class="sent-row">
+              <div class="sent-metric">Positive: <span id="sentPos" style="color:var(--green)">0.00</span></div>
+              <div class="sent-metric">Neutral:  <span id="sentNeu" style="color:var(--muted)">0.00</span></div>
+              <div class="sent-metric">Negative: <span id="sentNeg" style="color:var(--red)">0.00</span></div>
+            </div>
+            <div class="compound-bar">
+              <div class="compound-fill" id="compoundFill" style="width:50%; background:var(--muted)"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer">
+    Cyberbullying Detection System — Final Year CS Project — Hybrid NLP + ML Architecture
+  </footer>
+
+  <!-- ================================================================
+       JAVASCRIPT: ANALYSIS LOGIC
+       ================================================================ -->
+  <script>
+    /**
+     * Set the textarea to an example text on tag click.
+     */
+    function setExample(el) {
+      document.getElementById("textInput").value = el.textContent;
+    }
+
+    /**
+     * Analyze the current textarea content by POSTing to /predict.
+     * Updates the result panel with the returned class, probabilities,
+     * and sentiment data.
+     */
+    async function analyze() {
+      const text   = document.getElementById("textInput").value.trim();
+      const panel  = document.getElementById("resultPanel");
+      const btn    = document.getElementById("analyzeBtn");
+
+      if (!text) {
+        panel.classList.remove("show");
+        return;
+      }
+
+      // ── Lock UI during request ──
+      btn.disabled   = true;
+      btn.innerHTML  = '<span class="spinner"></span>Analyzing…';
+      panel.classList.add("show");
+
+      try {
+        const res = await fetch("/predict", {
+          method:  "POST",
+          headers: { "Content-Type": "application/json" },
+          body:    JSON.stringify({ text }),
+        });
+
+        if (!res.ok) throw new Error(`Server responded ${res.status}`);
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        renderResult(data);
+      } catch (err) {
+        renderError(err.message);
+      } finally {
+        btn.disabled  = false;
+        btn.innerHTML = "Analyze";
+      }
+    }
+
+    /**
+     * Render a successful prediction result in the UI.
+     */
+    function renderResult(data) {
+      const panel = document.getElementById("resultPanel");
+
+      // ── Class badge ──
+      const badge = document.getElementById("verdictBadge");
+      const cls   = data.class || "unknown";
+      const action = data.action || "ALLOW";
+      const safe  = cls === "not_cyberbullying";
+
+      badge.textContent = safe ? "SAFE" : (action || "WARN").toUpperCase();
+      badge.className   = "verdict-badge " + (safe ? "safe"
+                            : action === "WARN"  ? "warn"
+                            : action === "BLOCK" ? "block"
+                            : "ban");
+
+      // ── Confidence bar ──
+      const pct = Math.round((data.confidence || 0) * 100);
+      const fill = document.getElementById("confidenceFill");
+      document.getElementById("confidenceLabel").textContent = `Confidence: ${pct}%`;
+      fill.style.width = pct + "%";
+      fill.style.background = safe  ? "var(--green)"
+                            : pct > 85 ? "var(--red)"
+                            : "var(--yellow)";
+
+      // ── Per-class probabilities ──
+      const probContainer = document.getElementById("probContainer");
+      probContainer.innerHTML = "";
+      const probs = data.all_probabilities || {};
+      const sorted = Object.entries(probs).sort((a, b) => b[1] - a[1]);
+      const topClass = sorted.length > 0 ? sorted[0][0] : "";
+
+      for (const [clsName, probVal] of sorted) {
+        const row   = document.createElement("div");
+        row.className = "prob-row";
+        const pctVal = Math.round(probVal * 100);
+        const isTop  = clsName === topClass;
+        row.innerHTML = `
+          <span class="prob-name">${clsName}</span>
+          <span class="prob-track"><span class="prob-fill ${isTop ? 'top' : ''}"
+                style="width:${pctVal}%"></span></span>
+          <span class="prob-pct">${pctVal}%</span>
+        `;
+        probContainer.appendChild(row);
+      }
+
+      // ── Sentiment display ──
+      const sent = data.sentiment || {};
+      document.getElementById("sentCompound").textContent =
+        (sent.compound !== undefined) ? sent.compound.toFixed(3) : "n/a";
+      document.getElementById("sentPos").textContent =
+        (sent.pos !== undefined) ? sent.pos.toFixed(3) : "n/a";
+      document.getElementById("sentNeu").textContent =
+        (sent.neu !== undefined) ? sent.neu.toFixed(3) : "n/a";
+      document.getElementById("sentNeg").textContent =
+        (sent.neg !== undefined) ? sent.neg.toFixed(3) : "n/a";
+
+      // Compound bar (map [-1,+1] → [0,100%])
+      const cVal = sent.compound || 0;
+      const cBar = document.getElementById("compoundFill");
+      cBar.style.width = Math.round((cVal + 1) * 50) + "%";
+      cBar.style.background = cVal > 0.05  ? "var(--green)"
+                             : cVal < -0.05 ? "var(--red)"
+                             : "var(--muted)";
+
+      panel.classList.add("show");
+    }
+
+    /**
+     * Render an error state in the result panel.
+     */
+    function renderError(msg) {
+      const badge = document.getElementById("verdictBadge");
+      badge.textContent = "ERROR";
+      badge.className   = "verdict-badge warn";
+      document.getElementById("confidenceLabel").textContent = msg;
+      document.getElementById("confidenceFill").style.width = "0%";
+      document.getElementById("probContainer").innerHTML = "";
+      document.getElementById("resultPanel").classList.add("show");
+    }
+  </script>
+
+</body>
+</html>

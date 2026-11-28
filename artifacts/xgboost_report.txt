@@ -1,0 +1,17 @@
+XGBoost - Classification Report
+Generated: 2026-10-02T10:50:59.461320
+Accuracy: 0.8155
+Weighted F1: 0.8189
+
+                     precision    recall  f1-score   support
+
+                age       0.97      0.96      0.97        80
+          ethnicity       1.00      0.99      0.99        80
+             gender       0.91      0.80      0.85        80
+  not_cyberbullying       0.58      0.56      0.57        80
+other_cyberbullying       0.53      0.62      0.57        77
+           religion       0.94      0.95      0.94        80
+
+           accuracy                           0.82       477
+          macro avg       0.82      0.81      0.82       477
+       weighted avg       0.82      0.82      0.82       477

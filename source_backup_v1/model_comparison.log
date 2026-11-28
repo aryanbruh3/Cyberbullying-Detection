@@ -1,0 +1,50 @@
+======================================================================
+  CYBERBULLYING DETECTION - MODEL COMPARISON LOG
+  Generated: 2026-09-15T21:56:02.455677
+  Dataset: cyberbullying_tweets.csv (45755 samples)
+======================================================================
+
+┌─────────────────────────┬──────────────┬──────────────┐
+│ Metric                  │ Extra Trees  │ XGBoost      │
+├─────────────────────────┼──────────────┼──────────────┤
+│ Accuracy                │       0.8287 │       0.8460 │
+│ Weighted F1             │       0.8294 │       0.8492 │
+│ Macro F1                │       0.8176 │       0.8399 │
+│ Weighted Prec           │       0.8325 │       0.8577 │
+│ Weighted Recall         │       0.8287 │       0.8460 │
+│ Train Time (s)          │        52.70 │       553.23 │
+└─────────────────────────┴──────────────┴──────────────┘
+
+PER-CLASS F1 SCORES:
+┌─────────────────────────┬──────────────┬──────────────┬──────────┐
+│ Class                   │ Extra Trees  │ XGBoost      │ Δ Change │
+├─────────────────────────┼──────────────┼──────────────┼──────────┤
+│ age                     │       0.9652 │       0.9827 │ + 0.0175 │
+│ ethnicity               │       0.9780 │       0.9880 │ + 0.0100 │
+│ gender                  │       0.8532 │       0.8748 │ + 0.0216 │
+│ not_cyberbullying       │       0.6181 │       0.6101 │ -0.0079 │
+│ other_cyberbullying     │       0.5451 │       0.6277 │ + 0.0826 │
+│ religion                │       0.9463 │       0.9559 │ + 0.0097 │
+└─────────────────────────┴──────────────┴──────────────┴──────────┘
+
+======================================================================
+  VERDICT
+======================================================================
+
+  Winner: XGBoost (Improved)
+
+  Accuracy delta: +0.0174 (0.8287 -> 0.8460)
+  F1 delta:       +0.0198 (0.8294 -> 0.8492)
+
+  CONCLUSION: XGBoost shows MEANINGFUL improvement over Extra Trees.
+  Recommendation: Use XGBoost for production deployment.
+
+  KNOWN LIMITATIONS:
+  - 'other_cyberbullying' and 'not_cyberbullying' classes are hardest
+    (~0.55-0.62 F1) due to their diverse and overlapping vocabulary.
+  - 'age' and 'ethnicity' classes perform best (~0.95 F1) due to
+    distinctive keyword patterns.
+  - False positives may occur on innocent text that uses strong
+    sentiment words in non-toxic contexts.
+
+======================================================================

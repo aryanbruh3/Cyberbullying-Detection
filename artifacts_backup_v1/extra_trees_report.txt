@@ -1,0 +1,17 @@
+Extra Trees - Classification Report
+Generated: 2026-09-15T21:40:53.821791
+Accuracy: 0.8287
+Weighted F1: 0.8294
+
+                     precision    recall  f1-score   support
+
+                age       0.95      0.98      0.97      1598
+          ethnicity       0.98      0.98      0.98      1590
+             gender       0.91      0.80      0.85      1576
+  not_cyberbullying       0.58      0.66      0.62      1570
+other_cyberbullying       0.57      0.53      0.55      1218
+           religion       0.94      0.95      0.95      1599
+
+           accuracy                           0.83      9151
+          macro avg       0.82      0.82      0.82      9151
+       weighted avg       0.83      0.83      0.83      9151
